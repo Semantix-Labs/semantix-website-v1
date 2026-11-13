@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Play, Camera, Monitor, X, Download } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import SiteHeader from '@/components/SiteHeader';
@@ -12,7 +12,8 @@ const PORTFOLIO_ITEMS = [
     id: 2,
     title: 'Fashion Reel',
     category: 'Video Production',
-    image: '/videos/reel1.mp4',
+    image: '/work/videos/reel1.mp4',
+    poster: '/work/videos/reel1.webp',
     isVideo: true,
     type: 'video',
     description: 'High-energy fashion campaign for summer collection.'
@@ -21,7 +22,8 @@ const PORTFOLIO_ITEMS = [
     id: 5,
     title: 'Cinematic Showreel',
     category: 'Video Production',
-    image: '/videos/reel2.mp4',
+    image: '/work/videos/reel2.mp4',
+    poster: '/work/videos/reel2.webp',
     isVideo: true,
     type: 'video',
     description: 'Cinematic compilation of our best motion work.'
@@ -30,7 +32,8 @@ const PORTFOLIO_ITEMS = [
     id: 15,
     title: 'Urban Rhythm',
     category: 'Video Production',
-    image: '/videos/reel4.mp4',
+    image: '/work/videos/reel4.mp4',
+    poster: '/work/videos/reel4.webp',
     isVideo: true,
     type: 'video',
     description: 'The beat of the city.'
@@ -39,7 +42,8 @@ const PORTFOLIO_ITEMS = [
     id: 11,
     title: 'River View Promo',
     category: 'Video Production',
-    image: '/videos/RV1.mp4',
+    image: '/work/videos/RV1.mp4',
+    poster: '/work/videos/RV1.webp',
     isVideo: true,
     type: 'video',
     description: 'Promotional video for River View properties.'
@@ -48,7 +52,8 @@ const PORTFOLIO_ITEMS = [
     id: 12,
     title: 'Shanmugas Story',
     category: 'Video Production',
-    image: '/videos/Shanmugas.mp4',
+    image: '/work/videos/Shanmugas.mp4',
+    poster: '/work/videos/Shanmugas.webp',
     isVideo: true,
     type: 'video',
     description: 'Brand storytelling for Shanmugas.'
@@ -57,7 +62,8 @@ const PORTFOLIO_ITEMS = [
     id: 13,
     title: 'La Beirut Teaser',
     category: 'Video Production',
-    image: '/videos/la_beirut.mp4',
+    image: '/work/videos/la_beirut.mp4',
+    poster: '/work/videos/la_beirut.webp',
     isVideo: true,
     type: 'video',
     description: 'Teaser campaign for La Beirut.'
@@ -67,7 +73,8 @@ const PORTFOLIO_ITEMS = [
     id: 14,
     title: 'Lifestyle Montage',
     category: 'Video Production',
-    image: '/videos/reel3.mp4',
+    image: '/work/videos/reel3.mp4',
+    poster: '/work/videos/reel3.webp',
     isVideo: true,
     type: 'video',
     description: 'Capturing life moments in motion.'
@@ -77,7 +84,8 @@ const PORTFOLIO_ITEMS = [
     id: 16,
     title: 'Motion Art',
     category: 'Video Production',
-    image: '/videos/reel6.mp4',
+    image: '/work/videos/reel6.mp4',
+    poster: '/work/videos/reel6.webp',
     isVideo: true,
     type: 'video',
     description: 'Artistic expression through video.'
@@ -86,7 +94,8 @@ const PORTFOLIO_ITEMS = [
     id: 17,
     title: 'Travel Diaries',
     category: 'Video Production',
-    image: '/videos/reel7.mp4',
+    image: '/work/videos/reel7.mp4',
+    poster: '/work/videos/reel7.webp',
     isVideo: true,
     type: 'video',
     description: 'Wanderlust captured on film.'
@@ -95,7 +104,8 @@ const PORTFOLIO_ITEMS = [
     id: 18,
     title: 'Event Highlights',
     category: 'Video Production',
-    image: '/videos/reel8.mp4',
+    image: '/work/videos/reel8.mp4',
+    poster: '/work/videos/reel8.webp',
     isVideo: true,
     type: 'video',
     description: 'Highlight reel of major events.'
@@ -105,7 +115,8 @@ const PORTFOLIO_ITEMS = [
     id: 20,
     title: 'River View Villas',
     category: 'Website',
-    image: '/images/Riverview.png',
+    image: '/work/images/riverview-sm.webp',
+    full: '/work/images/riverview-lg.webp',
     type: 'website',
     description: 'Landing site for a an ayurveda villa with booking platform integrated'
   },
@@ -113,7 +124,8 @@ const PORTFOLIO_ITEMS = [
     id: 21,
     title: 'PGTC',
     category: 'Website',
-    image: '/images/PGTC.png',
+    image: '/work/images/pgtc-sm.webp',
+    full: '/work/images/pgtc-lg.webp',
     type: 'website',
     description: 'A landing website for a golf and tour company at srilanka'
   },
@@ -121,7 +133,8 @@ const PORTFOLIO_ITEMS = [
     id: 22,
     title: 'Tabroscapes Tours',
     category: 'Website',
-    image: '/images/tabro.png',
+    image: '/work/images/tabro-sm.webp',
+    full: '/work/images/tabro-lg.webp',
     type: 'website',
     description: 'A portfolio website for a tour company at sri lanka'
   },
@@ -129,7 +142,8 @@ const PORTFOLIO_ITEMS = [
     id: 23,
     title: 'Mingle Box',
     category: 'Website',
-    image: '/images/Mingle Box.png',
+    image: '/work/images/mingle-box-sm.webp',
+    full: '/work/images/mingle-box-lg.webp',
     type: 'website',
     description: 'An e-commerce platform for a gifting brand..'
   },
@@ -137,7 +151,8 @@ const PORTFOLIO_ITEMS = [
     id: 24,
     title: 'Cuddles and Co',
     category: 'Website',
-    image: '/images/Cuddles and co.png',
+    image: '/work/images/cuddles-and-co-sm.webp',
+    full: '/work/images/cuddles-and-co-lg.webp',
     type: 'website',
     description: 'An e-commerce platform for a baby products brand.'
   },
@@ -145,7 +160,8 @@ const PORTFOLIO_ITEMS = [
     id: 25,
     title: 'Olinda Galle',
     category: 'Website',
-    image: '/images/Olinda Galle.png',
+    image: '/work/images/olinda-galle-sm.webp',
+    full: '/work/images/olinda-galle-lg.webp',
     type: 'website',
     description: 'A portfolio website for a hotel at Galle.'
   },
@@ -154,7 +170,8 @@ const PORTFOLIO_ITEMS = [
     id: 3,
     title: 'Creative Capture 01',
     category: 'Photography',
-    image: '/images/AV7A1924.jpg',
+    image: '/work/images/av7a1924-sm.webp',
+    full: '/work/images/av7a1924-lg.webp',
     type: 'photography',
     description: 'Editorial photoshoot for lifestyle brand.'
   },
@@ -162,7 +179,8 @@ const PORTFOLIO_ITEMS = [
     id: 7,
     title: 'Urban Life',
     category: 'Photography',
-    image: '/images/6W7A5765.jpg',
+    image: '/work/images/6w7a5765-sm.webp',
+    full: '/work/images/6w7a5765-lg.webp',
     type: 'photography',
     description: 'Urban landscape and architectural photography.'
   },
@@ -170,7 +188,8 @@ const PORTFOLIO_ITEMS = [
     id: 9,
     title: 'Product Session',
     category: 'Photography',
-    image: '/images/Bed-Setup-13.jpg',
+    image: '/work/images/bed-setup-13-sm.webp',
+    full: '/work/images/bed-setup-13-lg.webp',
     type: 'photography',
     description: 'Minimalist product photography for catalogue.'
   },
@@ -178,7 +197,8 @@ const PORTFOLIO_ITEMS = [
     id: 30,
     title: 'Portrait Session',
     category: 'Photography',
-    image: '/images/6W7A5474-2.jpg',
+    image: '/work/images/6w7a5474-2-sm.webp',
+    full: '/work/images/6w7a5474-2-lg.webp',
     type: 'photography',
     description: 'Professional portrait photography.'
   },
@@ -186,7 +206,8 @@ const PORTFOLIO_ITEMS = [
     id: 31,
     title: 'Event Moments',
     category: 'Photography',
-    image: '/images/6W7A5665.jpg',
+    image: '/work/images/6w7a5665-sm.webp',
+    full: '/work/images/6w7a5665-lg.webp',
     type: 'photography',
     description: 'Capturing key moments.'
   },
@@ -194,7 +215,8 @@ const PORTFOLIO_ITEMS = [
     id: 32,
     title: 'Candid Shots',
     category: 'Photography',
-    image: '/images/6W7A5976.jpg',
+    image: '/work/images/6w7a5976-sm.webp',
+    full: '/work/images/6w7a5976-lg.webp',
     type: 'photography',
     description: 'Natural and candid photography.'
   },
@@ -202,7 +224,8 @@ const PORTFOLIO_ITEMS = [
     id: 33,
     title: 'Product Highlight',
     category: 'Photography',
-    image: '/images/Blue-box.jpg',
+    image: '/work/images/blue-box-sm.webp',
+    full: '/work/images/blue-box-lg.webp',
     type: 'photography',
     description: 'Creative product focus.'
   },
@@ -210,7 +233,8 @@ const PORTFOLIO_ITEMS = [
     id: 34,
     title: 'River View Exterior',
     category: 'Photography',
-    image: '/images/RV1.jpg',
+    image: '/work/images/rv1-sm.webp',
+    full: '/work/images/rv1-lg.webp',
     type: 'photography',
     description: 'Architectural exterior photography.'
   },
@@ -218,7 +242,8 @@ const PORTFOLIO_ITEMS = [
     id: 35,
     title: 'River View Interior',
     category: 'Photography',
-    image: '/images/RV2.jpg',
+    image: '/work/images/rv2-sm.webp',
+    full: '/work/images/rv2-lg.webp',
     type: 'photography',
     description: 'Interior design photography.'
   },
@@ -226,7 +251,8 @@ const PORTFOLIO_ITEMS = [
     id: 36,
     title: 'Lifestyle Session I',
     category: 'Photography',
-    image: '/images/finall (14 of 21).jpg',
+    image: '/work/images/finall-14-of-21-sm.webp',
+    full: '/work/images/finall-14-of-21-lg.webp',
     type: 'photography',
     description: 'Modern lifestyle photography.'
   },
@@ -234,7 +260,8 @@ const PORTFOLIO_ITEMS = [
     id: 37,
     title: 'Lifestyle Session II',
     category: 'Photography',
-    image: '/images/finall (21 of 21).jpg',
+    image: '/work/images/finall-21-of-21-sm.webp',
+    full: '/work/images/finall-21-of-21-lg.webp',
     type: 'photography',
     description: 'Vibrant lifestyle captures.'
   },
@@ -242,11 +269,58 @@ const PORTFOLIO_ITEMS = [
     id: 38,
     title: 'Lifestyle Session III',
     category: 'Photography',
-    image: '/images/finall (4 of 21).jpg',
+    image: '/work/images/finall-4-of-21-sm.webp',
+    full: '/work/images/finall-4-of-21-lg.webp',
     type: 'photography',
     description: 'Urban lifestyle shots.'
   }
 ];
+
+// Shows a poster image first and only downloads/plays the video while it is on screen,
+// so the page doesn't fetch every reel at once.
+const LazyVideo = ({ src, poster, className }: { src: string; poster?: string; className?: string }) => {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [shouldLoad, setShouldLoad] = useState(false);
+
+  useEffect(() => {
+    const video = ref.current;
+    if (!video) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setShouldLoad(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldLoad(true);
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { rootMargin: '200px 0px', threshold: 0.1 }
+    );
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (shouldLoad) ref.current?.play().catch(() => {});
+  }, [shouldLoad]);
+
+  return (
+    <video
+      ref={ref}
+      className={className}
+      src={shouldLoad ? src : undefined}
+      poster={poster}
+      preload="none"
+      muted
+      loop
+      playsInline
+    />
+  );
+};
 
 const FilterButton = ({ active, label, onClick }: { active: boolean; label: string; onClick: () => void }) => (
   <button
@@ -366,17 +440,15 @@ const OurWork = () => {
                 "group relative rounded-3xl overflow-hidden bg-white/5 border border-white/10 cursor-pointer",
                 item.isVideo ? "aspect-[9/16]" : "aspect-[4/3]"
               )}
-              onClick={() => item.type === 'photography' && setSelectedImage(item.image)}
+              onClick={() => item.type === 'photography' && setSelectedImage(item.full ?? item.image)}
             >
               {/* Media */}
               {item.isVideo ? (
-                <video
+                <LazyVideo
+                  key={item.image}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   src={item.image}
-                  muted
-                  loop
-                  playsInline
-                  autoPlay
+                  poster={item.poster}
                 />
               ) : (
                 <img
@@ -384,6 +456,7 @@ const OurWork = () => {
                   alt={item.title}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   loading="lazy"
+                  decoding="async"
                 />
               )}
 
