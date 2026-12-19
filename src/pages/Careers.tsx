@@ -53,115 +53,96 @@ const PERKS = [
 
 const JOB_OPENINGS = [
   {
-    id: 4,
-    title: 'Junior Video Editor',
+    id: 5,
+    title: 'Junior Graphic Designer',
     department: 'Creative',
     location: 'Remote',
     type: 'Full-time',
-    description: "Turn raw footage into scroll-stopping content that brings our clients' brands to life across social media platforms.",
-    aboutRole: "We're looking for a creative and driven Junior Video Editor to join the Semantix Labs team. In this role, you'll be behind the lens and the timeline capturing raw moments and turning them into scroll-stopping content that brings our clients' brands to life across social media.",
+    description: 'Design social media posts, ads, and brand visuals for our clients.',
+    aboutRole: "We're looking for a Junior Graphic Designer to create clean, on-brand visuals for the clients we manage at Semantix Labs.",
     responsibilities: [
-      "Shooting content using a camera or smartphone across a range of client projects, from F&B to lifestyle and beyond",
-      "Editing short-form video for social media platforms (Instagram Reels, TikTok, YouTube Shorts, Facebook)",
-      "Using editing tools such as Adobe Premiere Pro, CapCut, or similar to deliver polished, on-brand cuts",
-      "Leveraging AI-powered elements in your workflow (auto-captioning, generative fill, AI b-roll, smart cuts) to work faster and push creative boundaries",
-      "Collaborating with the creative and brand teams to align video output with each client's tone and visual identity",
-      "Staying on top of trends, sounds, and formats to keep our content fresh and relevant",
-      "Managing project files, footage libraries, and post-production timelines"
+      "Designing social media posts, ads, and campaign graphics",
+      "Following each client's brand guidelines",
+      "Working with the marketing team to turn briefs into designs",
+      "Making revisions based on feedback"
     ],
     requirements: [
-      "A strong portfolio showcasing previous video work (required)",
-      "Hands-on experience shooting and editing content for social media",
-      "Proficiency in editing tools such as Premiere Pro, CapCut, DaVinci Resolve, or similar",
-      "Comfort working with AI-powered editing features and a curiosity to keep learning new tools",
-      "A solid eye for composition, pacing, sound design, and storytelling",
-      "Experience producing F&B (food & beverage) videos is a strong added advantage",
-      "Bonus points for motion graphics, color grading, or After Effects skills",
-      "A self-starter mindset with the ability to take direction and run with creative ideas"
+      "A portfolio of design work (required)",
+      "Working knowledge of Adobe Photoshop, Illustrator, Figma, or Canva",
+      "A good eye for layout, color, and typography",
+      "Willingness to learn and take feedback"
     ]
   },
   {
-    id: 1,
-    title: 'Digital Marketing Manager (Brand & Growth)',
+    id: 6,
+    title: 'Social Media Manager',
     department: 'Marketing',
     location: 'Remote',
     type: 'Full-time',
-    description: 'Lead our brand presence and drive high-impact growth campaigns across all digital channels.',
-    aboutRole: "We're looking for a driven and creative Digital Marketing Manager to join the Semantix Labs team. In this role, you'll take ownership of our clients' social media presence, craft compelling brand narratives, and lead strategies that drive real digital growth and visibility.",
+    description: "Plan, post, and grow our clients' social media accounts.",
+    aboutRole: "We're looking for a Social Media Manager to run and grow social media accounts for the brands we work with.",
     responsibilities: [
-      "Managing and growing clients' social media profiles across platforms (Instagram, LinkedIn, Facebook, TikTok, etc.)",
-      "Developing and executing digital marketing strategies to boost brand awareness and audience engagement",
-      "Creating and overseeing content calendars, campaigns, and paid ad initiatives",
-      "Monitoring performance metrics and optimizing strategies for maximum reach and ROI",
-      "Collaborating with creative teams to ensure consistent brand messaging and visual identity",
-      "Identifying growth opportunities through market trends, competitor analysis, and audience insights"
+      "Managing client accounts on Instagram, Facebook, TikTok, and LinkedIn",
+      "Planning content calendars and scheduling posts",
+      "Writing captions and working with designers and video editors",
+      "Tracking performance and sharing simple monthly reports"
     ],
     requirements: [
-      "2+ years of experience in digital marketing, brand, or growth roles",
-      "Proven experience managing social media profiles for brands or clients",
-      "Strong understanding of brand positioning, messaging, and digital communication",
-      "Exposure to growth marketing, paid campaigns, or funnel optimization",
-      "Analytical mindset with a passion for creative storytelling"
+      "1+ years of experience managing social media for brands",
+      "Good written English",
+      "Familiarity with Meta Business Suite and scheduling tools",
+      "Organized and able to handle multiple clients"
     ]
   },
   {
-    id: 2,
-    title: 'Digital Marketing Intern',
+    id: 7,
+    title: 'Intern Social Media Manager',
     department: 'Marketing',
     location: 'Remote',
     type: 'Internship',
-    description: 'Kickstart your career by helping execute innovative marketing strategies and learning from our team.',
-    aboutRole: "Are you a passionate and curious individual looking to kickstart your career in digital marketing? Semantix Labs is looking for a motivated Digital Marketing Intern to join our remote team. This is your chance to gain hands-on experience in a fast-paced, creative environment where you'll learn, grow, and make a real impact.",
+    description: 'Learn social media management by helping our team run real client accounts.',
+    aboutRole: "A hands-on internship for someone who wants to start a career in social media. You'll support our Social Media Manager on real client work.",
     responsibilities: [
-      "Assisting in managing and scheduling content across social media platforms (Instagram, LinkedIn, Facebook, etc.)",
-      "Supporting the team in executing digital marketing campaigns",
-      "Researching industry trends, competitors, and audience insights",
-      "Helping create engaging content ideas and captions for clients",
-      "Monitoring social media performance and compiling basic reports",
-      "Collaborating with the team on brand communication and creative projects"
+      "Helping schedule posts and keep content calendars up to date",
+      "Drafting captions and content ideas",
+      "Researching trends and competitors",
+      "Collecting performance numbers for reports"
     ],
     requirements: [
-      "Currently pursuing or recently completed a degree in Marketing, Business, Communications, or a related field",
-      "A genuine interest in digital marketing, social media, and brand building",
-      "Good written communication skills in English",
-      "Willingness to learn, take initiative, and work independently",
-      "Basic knowledge of social media platforms and how they work",
-      "Any prior experience in content creation or marketing is a plus but not required"
+      "Interest in social media and marketing",
+      "Good written English",
+      "Willingness to learn and take initiative",
+      "No prior experience required"
     ],
     benefits: [
-      "Real work experience with actual clients",
-      "Mentorship and guidance from an experienced marketing team",
-      "A flexible, fully remote work setup",
-      "A stepping stone to a full-time career in digital marketing"
+      "Experience with real clients",
+      "Mentorship from our marketing team",
+      "Fully remote and flexible"
     ]
   },
   {
-    id: 3,
-    title: 'Graphic Designer',
+    id: 8,
+    title: 'Freelance Videographer',
     department: 'Creative',
     location: 'Remote',
-    type: 'Contract / Project Basis',
-    description: "Partner with us on a flexible, project-by-project basis to create stunning visual assets for the diverse clients we manage.",
-    aboutRole: "We are looking for a highly creative and detail-oriented Graphic Designer to partner with Semantix Labs on a flexible, project-by-project basis. In this role, you will work closely with our core team to deliver premium, eye-catching visual assets for the diverse range of clients we manage. This is a perfect opportunity for a talented freelancer looking for consistent project flow.",
+    type: 'Freelance',
+    description: 'Shoot short-form video content for our clients on a project basis.',
+    aboutRole: "We're looking for a Freelance Videographer to shoot content for our clients on a project-by-project basis.",
     responsibilities: [
-      "Designing high-quality visual assets for social media, digital campaigns, and brand identities.",
-      "Collaborating with our marketing team to translate client briefs into compelling visuals.",
-      "Delivering projects on agreed-upon deadlines with a high standard of aesthetics.",
-      "Ensuring all graphics align seamlessly with the specific brand guidelines of our clients.",
-      "Iterating on designs based on constructive feedback from our team and clients."
+      "Shooting video and photos for client shoots (F&B, lifestyle, events)",
+      "Capturing footage suited to Reels, TikTok, and Shorts",
+      "Delivering organized raw footage, and basic edits when needed",
+      "Showing up on time and following the shoot brief"
     ],
     requirements: [
-      "Proven experience as a Graphic Designer with a strong, modern portfolio.",
-      "Proficiency in industry-standard design tools (Adobe Creative Suite, Figma, etc.).",
-      "Ability to adapt to various brand voices and visual styles quickly.",
-      "Strong communication skills and absolute reliability as an independent contractor.",
-      "Capacity to manage multiple project timelines efficiently."
+      "A portfolio or showreel (required)",
+      "Your own camera or a high-quality smartphone setup",
+      "Basic lighting and audio know-how",
+      "Reliable and easy to communicate with"
     ],
     benefits: [
-      "Flexible, remote work on a project-by-project basis.",
-      "Opportunity to work with exciting and diverse global clients.",
-      "Clear, communicative briefs and a highly collaborative agency team.",
-      "Competitive, reliable project-based compensation."
+      "Flexible, project-based work",
+      "Paid per project"
     ]
   }
 ];
@@ -227,8 +208,8 @@ const Careers = () => {
     "@type": "JobPosting",
     "title": job.title,
     "description": [job.aboutRole, "Responsibilities: " + job.responsibilities.join(". "), "Requirements: " + job.requirements.join(". ")].join(" "),
-    "datePosted": "2025-03-01",
-    "validThrough": "2025-12-31",
+    "datePosted": "2026-12-20",
+    "validThrough": "2027-03-31",
     "employmentType": job.type === "Full-time" ? "FULL_TIME" : job.type === "Internship" ? "INTERN" : "CONTRACTOR",
     "hiringOrganization": {
       "@type": "Organization",
