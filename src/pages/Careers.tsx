@@ -23,8 +23,8 @@ import { useSearchParams } from 'react-router-dom';
 
 const PERKS = [
   {
-    title: 'Work from Anywhere',
-    description: 'We are a remote-first team. Work from the comfort of your home, a cafe, or anywhere in the world.',
+    title: 'Hybrid Work',
+    description: 'Split your week between our Colombo office and working from home, with the flexibility to do your best work.',
     icon: Globe,
     color: 'text-blue-400',
     bg: 'bg-blue-400/10'
@@ -57,7 +57,7 @@ const JOB_OPENINGS = [
     id: 5,
     title: 'Junior Graphic Designer',
     department: 'Creative',
-    location: 'Remote',
+    location: 'Hybrid (Colombo)',
     type: 'Full-time',
     description: 'Design social media posts, ads, and brand visuals for our clients.',
     aboutRole: "We're looking for a Junior Graphic Designer to create clean, on-brand visuals for the clients we manage at Semantix Labs.",
@@ -78,7 +78,7 @@ const JOB_OPENINGS = [
     id: 6,
     title: 'Social Media Manager',
     department: 'Marketing',
-    location: 'Remote',
+    location: 'Hybrid (Colombo)',
     type: 'Full-time',
     description: "Plan, post, and grow our clients' social media accounts.",
     aboutRole: "We're looking for a Social Media Manager to run and grow social media accounts for the brands we work with.",
@@ -99,7 +99,7 @@ const JOB_OPENINGS = [
     id: 7,
     title: 'Intern Social Media Manager',
     department: 'Marketing',
-    location: 'Remote',
+    location: 'Hybrid (Colombo)',
     type: 'Internship',
     description: 'Learn social media management by helping our team run real client accounts.',
     aboutRole: "A hands-on internship for someone who wants to start a career in social media. You'll support our Social Media Manager on real client work.",
@@ -118,14 +118,14 @@ const JOB_OPENINGS = [
     benefits: [
       "Experience with real clients",
       "Mentorship from our marketing team",
-      "Fully remote and flexible"
+      "Hybrid and flexible schedule"
     ]
   },
   {
     id: 8,
     title: 'Freelance Videographer',
     department: 'Creative',
-    location: 'Colombo',
+    location: 'Hybrid (Colombo)',
     type: 'Freelance',
     description: 'Shoot short-form video content for our clients on a project basis.',
     aboutRole: "We're looking for a Freelance Videographer to shoot content for our clients on a project-by-project basis.",
@@ -224,29 +224,28 @@ const Careers = () => {
       "sameAs": "https://semantixlabs.com",
       "logo": "https://semantixlabs.com/logo_favicon.png"
     },
+    // All roles are hybrid: Colombo office plus remote days, open to applicants in Sri Lanka.
     "jobLocation": {
       "@type": "Place",
       "address": {
         "@type": "PostalAddress",
-        ...(job.location !== "Remote" && { "addressLocality": job.location }),
+        "addressLocality": "Colombo",
         "addressCountry": "LK"
       }
     },
-    ...(job.location === "Remote" && {
-      "jobLocationType": "TELECOMMUTE",
-      "applicantLocationRequirements": {
-        "@type": "Country",
-        "name": "Worldwide"
-      }
-    })
+    "jobLocationType": "TELECOMMUTE",
+    "applicantLocationRequirements": {
+      "@type": "Country",
+      "name": "Sri Lanka"
+    }
   }));
 
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-purple-500/30 font-sans">
       <SEO
-        title="Careers at Semantix Labs | Remote Digital Agency Jobs"
-        description="Join Semantix Labs — a remote-first digital agency. We're hiring for Digital Marketing, Design, and more. Work from anywhere, build with great people."
-        keywords="Semantix Labs careers, remote jobs digital agency, digital marketing jobs, graphic designer remote, marketing internship, web agency jobs"
+        title="Careers at Semantix Labs | Hybrid Digital Agency Jobs in Colombo"
+        description="Join Semantix Labs, a digital agency in Colombo. We're hiring for social media, design, and video roles with hybrid work. Build with great people."
+        keywords="Semantix Labs careers, hybrid jobs Colombo, digital agency jobs Sri Lanka, social media manager jobs, graphic designer jobs Colombo, marketing internship, videographer jobs"
         canonicalUrl="https://semantixlabs.com/careers"
       />
       {jobPostingSchemas.map((schema, i) => (
@@ -260,7 +259,7 @@ const Careers = () => {
           "@type": "WebPage",
           "name": "Careers at Semantix Labs",
           "url": "https://semantixlabs.com/careers",
-          "description": "Explore open roles at Semantix Labs, a remote-first premium digital agency. Join our team of designers, marketers, and builders.",
+          "description": "Explore open roles at Semantix Labs, a premium digital agency in Colombo with hybrid work. Join our team of designers, marketers, and creators.",
           "breadcrumb": {
             "@type": "BreadcrumbList",
             "itemListElement": [
