@@ -278,9 +278,6 @@ const Careers = () => {
         <div className="absolute bottom-0 left-10 w-[400px] h-[400px] bg-blue-600/20 rounded-full blur-[100px] -z-10 mix-blend-screen pointer-events-none" />
 
         <div className="text-center max-w-4xl mx-auto space-y-8 mt-12 md:mt-24">
-          <span className="inline-block py-1 px-3 rounded-full bg-white/5 border border-purple-500/30 text-purple-300 text-sm font-semibold tracking-wide uppercase">
-            Join Our Team
-          </span>
           <h1 className="text-5xl md:text-7xl font-bold text-white tracking-tight leading-tight">
             Build the <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-blue-400">Future</span> With Us
           </h1>

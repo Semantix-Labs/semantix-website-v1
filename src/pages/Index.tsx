@@ -144,12 +144,6 @@ const Index = () => {
         </div>
 
         <div className="relative z-10 max-w-[1200px] mx-auto px-6 text-center">
-          <div className="inline-block mb-6 animate-fade-in opacity-0" style={{ animationDelay: '0.2s' }}>
-            <span className="px-4 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-md text-sm font-medium text-purple-300">
-              Redefining Digital Experiences
-            </span>
-          </div>
-
           <h1 className="text-6xl md:text-8xl font-bold tracking-tight mb-8 leading-tight animate-slide-up opacity-0" style={{ animationDelay: '0.4s' }}>
             Turn Ideas into Impact. <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-200 to-gray-500">Built fast. Built right.</span>

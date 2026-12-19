@@ -163,9 +163,6 @@ const TechSphere = () => {
             <div className="max-w-[1400px] mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                 {/* Text Side */}
                 <div className="space-y-8 z-20 order-2 lg:order-1">
-                    <div className="inline-block px-4 py-2 rounded-full border border-purple-500/30 bg-purple-500/10 backdrop-blur-md">
-                        <span className="text-sm font-medium text-purple-400">Technology Experts</span>
-                    </div>
                     <h2 className="text-4xl md:text-6xl font-bold text-white leading-tight">
                         Future-proof solutions with <br />
                         <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-500">updated technologies.</span>
