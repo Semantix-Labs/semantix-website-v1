@@ -14,6 +14,9 @@ const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
 const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
 const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
+const HONEYPOT_FIELD = 'company_website';
+const MIN_FILL_TIME_MS = 3000;
+
 export const ContactForm = () => {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = React.useState(false);
@@ -29,9 +32,23 @@ export const ContactForm = () => {
   });
 
   const formRef = React.useRef<HTMLFormElement>(null);
+  const renderedAt = React.useRef(Date.now());
 
   const onSubmit = async (data: ContactFormData) => {
     if (!formRef.current) return;
+
+    // Bots fill the hidden honeypot field or submit faster than a human can type.
+    const honeypot = formRef.current.elements.namedItem(HONEYPOT_FIELD) as HTMLInputElement | null;
+    if (honeypot?.value || Date.now() - renderedAt.current < MIN_FILL_TIME_MS) {
+      // Fake success so bots don't learn they were blocked.
+      toast({
+        title: "Message sent successfully!",
+        description: "Thank you for contacting us. We'll get back to you soon.",
+      });
+      formMethods.reset();
+      return;
+    }
+
     setIsSubmitting(true);
 
     if (!EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID || !EMAILJS_PUBLIC_KEY) {
@@ -88,6 +105,10 @@ export const ContactForm = () => {
       <h3 className="text-xl font-semibold mb-6">Start Your Project</h3>
       <Form {...formMethods}>
         <form ref={formRef} onSubmit={formMethods.handleSubmit(onSubmit)} className="space-y-6">
+          {/* Honeypot: off-screen and hidden from people and screen readers, but bots fill it in. */}
+          <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px' }}>
+            <input type="text" name={HONEYPOT_FIELD} tabIndex={-1} autoComplete="off" defaultValue="" />
+          </div>
           <FormField
             control={formMethods.control}
             name="name"
