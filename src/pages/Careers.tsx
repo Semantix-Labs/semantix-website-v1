@@ -125,7 +125,7 @@ const JOB_OPENINGS = [
     id: 8,
     title: 'Freelance Videographer',
     department: 'Creative',
-    location: 'Remote',
+    location: 'Colombo',
     type: 'Freelance',
     description: 'Shoot short-form video content for our clients on a project basis.',
     aboutRole: "We're looking for a Freelance Videographer to shoot content for our clients on a project-by-project basis.",
@@ -228,14 +228,17 @@ const Careers = () => {
       "@type": "Place",
       "address": {
         "@type": "PostalAddress",
+        ...(job.location !== "Remote" && { "addressLocality": job.location }),
         "addressCountry": "LK"
       }
     },
-    "jobLocationType": "TELECOMMUTE",
-    "applicantLocationRequirements": {
-      "@type": "Country",
-      "name": "Worldwide"
-    }
+    ...(job.location === "Remote" && {
+      "jobLocationType": "TELECOMMUTE",
+      "applicantLocationRequirements": {
+        "@type": "Country",
+        "name": "Worldwide"
+      }
+    })
   }));
 
   return (
