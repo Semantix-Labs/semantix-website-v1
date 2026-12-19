@@ -19,6 +19,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import emailjs from '@emailjs/browser';
+import { useSearchParams } from 'react-router-dom';
 
 const PERKS = [
   {
@@ -149,8 +150,14 @@ const JOB_OPENINGS = [
 
 const FILTERS = ['All', 'Creative', 'Marketing', 'Development'];
 
+// "Junior Graphic Designer" -> "junior-graphic-designer", used in /careers?role=<slug> links.
+const toSlug = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
 const Careers = () => {
-  const [selectedJob, setSelectedJob] = useState<any>(null);
+  const [searchParams] = useSearchParams();
+  const [selectedJob, setSelectedJob] = useState<any>(
+    () => JOB_OPENINGS.find((job) => toSlug(job.title) === searchParams.get('role')) ?? null
+  );
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [activeFilter, setActiveFilter] = useState('All');
 
