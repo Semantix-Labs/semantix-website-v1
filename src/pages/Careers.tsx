@@ -219,6 +219,9 @@ const Careers = () => {
       toast.success("Application Submitted Successfully!", {
         description: "Thank you for applying to Semantix Labs. We'll be in touch soon."
       });
+
+      // Meta ads optimize for this event, so it must only fire once the application is sent.
+      window.fbq?.('track', 'SubmitApplication', { content_name: selectedJob?.title });
       
       formRef.current.reset();
       setSelectedJob(null);
