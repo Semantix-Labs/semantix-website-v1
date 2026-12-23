@@ -145,6 +145,28 @@ const JOB_OPENINGS = [
       "Flexible, project-based work",
       "Paid per project"
     ]
+  },
+  {
+    id: 9,
+    title: 'Sales Executive',
+    department: 'Marketing',
+    location: 'On-site (Colombo)',
+    type: 'Full-time',
+    description: 'Find new clients and help businesses choose the right digital services.',
+    aboutRole: "We're looking for a Sales Executive to join our Colombo office, bring in new clients for Semantix Labs and build strong relationships with them.",
+    responsibilities: [
+      "Finding and contacting potential clients",
+      "Running intro calls and meetings to understand what they need",
+      "Preparing proposals and quotes with our team",
+      "Following up on leads and closing deals"
+    ],
+    requirements: [
+      "1+ years of experience in sales or client-facing work",
+      "Good spoken and written English",
+      "Confident on calls and in meetings",
+      "Interest in websites, apps, and digital marketing",
+      "Able to work from our Colombo office"
+    ]
   }
 ];
 
@@ -224,7 +246,7 @@ const Careers = () => {
       "sameAs": "https://semantixlabs.com",
       "logo": "https://semantixlabs.com/logo_favicon.png"
     },
-    // All roles are hybrid: Colombo office plus remote days, open to applicants in Sri Lanka.
+    // All roles are based in Colombo; hybrid ones also allow remote days for applicants in Sri Lanka.
     "jobLocation": {
       "@type": "Place",
       "address": {
@@ -233,11 +255,13 @@ const Careers = () => {
         "addressCountry": "LK"
       }
     },
-    "jobLocationType": "TELECOMMUTE",
-    "applicantLocationRequirements": {
-      "@type": "Country",
-      "name": "Sri Lanka"
-    }
+    ...(job.location.startsWith("Hybrid") && {
+      "jobLocationType": "TELECOMMUTE",
+      "applicantLocationRequirements": {
+        "@type": "Country",
+        "name": "Sri Lanka"
+      }
+    })
   }));
 
   return (
